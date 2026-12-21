@@ -1,0 +1,89 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Print Flutter version
+        run: flutter --version
+
+      - name: Ensure Android SDK 35 is installed
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          SDKMANAGER=$(command -v sdkmanager || find "$SDK_ROOT/cmdline-tools" -name sdkmanager 2>/dev/null | sort -V | tail -n 1)
+          echo "Using sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Generate missing Android scaffold files (preserving existing files)
+        run: |
+          TMP_DIR=$(mktemp -d)
+          flutter create --platforms=android --org com.redirecto --project-name redirecto "$TMP_DIR/redirecto"
+          rsync -a --ignore-existing "$TMP_DIR/redirecto/android/" ./android/
+          rm -rf "$TMP_DIR"
+          test -f android/app/src/release/AndroidManifest.xml
+          test -f android/app/src/main/kotlin/com/redirecto/app/MainActivity.kt
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Generate launcher and adaptive icons
+        run: dart run flutter_launcher_icons
+
+      - name: Analyze code
+        run: flutter analyze
+
+      - name: Run unit tests
+        run: flutter test
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Verify release APK has NO INTERNET permission
+        run: |
+          APK="build/app/outputs/flutter-apk/app-release.apk"
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          AAPT2=$(find "$SDK_ROOT/build-tools" -name aapt2 | sort -V | tail -n 1)
+          echo "Using aapt2: $AAPT2"
+          PERMS=$("$AAPT2" dump permissions "$APK")
+          echo "$PERMS"
+          if echo "$PERMS" | grep -q "android.permission.INTERNET"; then
+            echo "ERROR: Release APK contains INTERNET permission!"
+            exit 1
+          fi
+          if ! echo "$PERMS" | grep -q "android.permission.READ_CALL_LOG"; then
+            echo "ERROR: Release APK is missing READ_CALL_LOG permission!"
+            exit 1
+          fi
+
+      - name: Upload release APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Redirecto-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
+          if-no-files-found: error
