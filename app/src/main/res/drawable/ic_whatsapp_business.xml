@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Official WhatsApp Business green bubble + crisp white "B" glyph -->
+    <path
+        android:fillColor="#25D366"
+        android:pathData="M12.04,2C6.58,2 2.13,6.45 2.13,11.91c0,1.75 0.46,3.45 1.32,4.95L2.05,22l5.25,-1.38c1.45,0.79 3.08,1.21 4.74,1.21h0.01c5.46,0 9.91,-4.45 9.91,-9.91C21.96,6.45 17.5,2 12.04,2z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M8.6,7.1h4.15c1.68,0 2.82,0.92 2.82,2.45 0,0.94 -0.47,1.65 -1.27,1.98 1.01,0.3 1.65,1.08 1.65,2.24 0,1.72 -1.28,2.78 -3.22,2.78H8.6V7.1zM10.75,8.88v2h1.68c0.68,0 1.1,-0.38 1.1,-1s-0.42,-1 -1.1,-1h-1.68zM10.75,12.56v2.2h1.9c0.76,0 1.2,-0.4 1.2,-1.1s-0.44,-1.1 -1.2,-1.1h-1.9z" />
+</vector>

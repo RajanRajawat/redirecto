@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand purple sampled from the Redirecto logo -->
+    <color name="primary">#71319F</color>
+    <color name="primary_pressed">#5D2684</color>
+    <color name="primary_foreground">#FFFFFF</color>
+    <color name="primary_soft">#F5EFFA</color>
+    <color name="primary_border">#E1CEF0</color>
+
+    <!-- Light zinc neutrals -->
+    <color name="background">#FFFFFF</color>
+    <color name="surface">#FAFAFA</color>
+    <color name="muted">#F4F4F5</color>
+    <color name="border">#E4E4E7</color>
+    <color name="foreground">#09090B</color>
+    <color name="muted_foreground">#71717A</color>
+    <color name="subtle_foreground">#A1A1AA</color>
+
+    <!-- Semantic call-type colors -->
+    <color name="incoming">#15803D</color>
+    <color name="incoming_soft">#ECFDF3</color>
+    <color name="outgoing">#71319F</color>
+    <color name="outgoing_soft">#F5EFFA</color>
+    <color name="missed">#DC2626</color>
+    <color name="missed_soft">#FEF2F2</color>
+    <color name="rejected">#D97706</color>
+    <color name="rejected_soft">#FFFBEB</color>
+    <color name="unknown_soft">#F4F4F5</color>
+
+    <!-- Status banner accent -->
+    <color name="banner_info_icon">#D8B4FE</color>
+</resources>

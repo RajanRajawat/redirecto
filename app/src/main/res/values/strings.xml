@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Redirecto</string>
+    <string name="loading_calls">Loading call history…</string>
+    <string name="permission_title">Allow call log access</string>
+    <string name="permission_description">Redirecto reads your recent calls on this phone so you can open a WhatsApp chat without saving numbers.</string>
+    <string name="permission_denied_title">Call log permission denied</string>
+    <string name="permission_denied_description">Allow call log access so Redirecto can show your recent calls.</string>
+    <string name="permission_permanent_title">Permission turned off</string>
+    <string name="permission_permanent_description">Enable Phone / Call logs permission for Redirecto in app settings.</string>
+    <string name="error_title">Could not load calls</string>
+    <string name="error_description">Please check call log permission and try again.</string>
+    <string name="empty_title">No calls yet</string>
+    <string name="empty_description">Your recent calls will show up here.</string>
+    <string name="action_allow_access">Allow access</string>
+    <string name="action_try_again">Try again</string>
+    <string name="action_open_settings">Open settings</string>
+    <string name="whatsapp_personal">WhatsApp</string>
+    <string name="whatsapp_business">WhatsApp Business</string>
+
+    <!-- Navigation & Drawer -->
+    <string name="open_menu">Open menu</string>
+    <string name="navigate_back">Back</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_about">About</string>
+
+    <!-- Settings -->
+    <string name="settings_section_whatsapp">Messaging apps</string>
+    <string name="settings_section_hint">Choose which installed WhatsApp apps open when you tap a call.</string>
+    <string name="settings_not_installed">Not installed</string>
+    <string name="settings_enabled_subtitle">Enabled for quick redirect</string>
+    <string name="settings_disabled_subtitle">Disabled on home screen</string>
+
+    <!-- About -->
+    <string name="about_tagline">Message anyone from your recent calls on WhatsApp without saving their number.</string>
+    <string name="about_version_label">Version</string>
+    <string name="about_offline_title">Strictly offline</string>
+    <string name="about_offline_description">Redirecto only reads your call log on this device and requests zero internet permission.</string>
+    <string name="about_footer">Open Source project built by Rajan</string>
+
+    <!-- Top toast messages -->
+    <string name="toast_whatsapp_unavailable">WhatsApp not enabled or WhatsApp not installed</string>
+</resources>
